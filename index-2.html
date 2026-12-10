@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Personal portfolio of Sriraksha Yadav, an Information Science and Engineering student.">
+  <title>Sriraksha Yadav | Portfolio</title>
+  <style>
+    :root {
+      --bg: #071426;
+      --panel: #0d2038;
+      --panel-2: #102945;
+      --text: #edf5ff;
+      --muted: #a8bad0;
+      --blue: #58a6ff;
+      --blue-2: #8bc5ff;
+      --line: rgba(160, 195, 230, .17);
+      --white: #fff;
+      --shadow: 0 18px 55px rgba(0,0,0,.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 85% 4%, rgba(49,130,206,.18), transparent 28rem),
+        radial-gradient(circle at 0% 40%, rgba(32,93,153,.13), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(7,20,38,.84); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.08rem; text-decoration: none; }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--white); }
+    .hero { padding: 104px 0 92px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--blue-2); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 800; }
+    h1 { margin: 14px 0 18px; font-size: clamp(2.8rem, 7vw, 5.3rem); line-height: 1.04; letter-spacing: -.065em; }
+    h1 span { color: var(--blue); }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.08rem; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { color: #061426; background: var(--blue); border-color: var(--blue); }
+    .btn.secondary { color: var(--text); background: rgba(255,255,255,.03); }
+    .hero-card { padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(23,55,87,.92), rgba(10,29,51,.92)); box-shadow: var(--shadow); }
+    .monogram { width: 76px; height: 76px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(135deg, #58a6ff, #2563a6); color: #061426; font-size: 1.8rem; font-weight: 900; letter-spacing: -.06em; margin-bottom: 22px; }
+    .hero-card strong { display: block; font-size: 1.08rem; }
+    .hero-card p { margin: 5px 0 0; font-size: .93rem; }
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-kicker { color: var(--blue); font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; }
+    h2 { margin: 8px 0 28px; font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -.045em; line-height: 1.15; }
+    .lead { max-width: 790px; color: var(--muted); font-size: 1.04rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .card { padding: 25px; border-radius: 18px; border: 1px solid var(--line); background: rgba(13,32,56,.82); box-shadow: var(--shadow); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    .icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(88,166,255,.13); color: var(--blue-2); font-weight: 900; }
+    .tag { color: var(--blue-2); font-size: .75rem; border: 1px solid rgba(88,166,255,.28); padding: 4px 9px; border-radius: 999px; }
+    h3 { margin: 0 0 8px; font-size: 1.16rem; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: .94rem; }
+    .card-link { color: var(--blue-2); font-weight: 700; font-size: .9rem; text-decoration: none; }
+    .card-link:hover { text-decoration: underline; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { padding: 9px 14px; border-radius: 999px; color: #d9eaff; background: rgba(88,166,255,.1); border: 1px solid rgba(88,166,255,.2); font-size: .9rem; }
+    .goal { border-left: 3px solid var(--blue); padding: 4px 0 4px 22px; color: var(--muted); max-width: 800px; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(20,55,88,.9), rgba(10,29,51,.9)); }
+    .contact-panel p { color: var(--muted); margin: 5px 0 0; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: #8196af; font-size: .85rem; text-align: center; }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 32px, 620px); }
+      nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 14px 0; gap: 8px; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: .82rem; }
+      .hero { padding: 72px 0 64px; grid-template-columns: 1fr; gap: 28px; }
+      section { padding: 60px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">SY<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#goals">Career Goals</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Personal Portfolio</div>
+        <h1>Hi, I'm<br><span>Sriraksha Yadav.</span></h1>
+        <p>I'm a third-semester Information Science and Engineering student building my foundations in programming, problem-solving and software development.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work</a>
+          <a class="btn secondary" href="https://github.com/rakshayadav-68" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="monogram" aria-hidden="true">SY</div>
+        <strong>Information Science &amp; Engineering</strong>
+        <p>3rd Semester · Engineering</p>
+        <p style="margin-top:16px">Learning by building, practising and documenting progress.</p>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-kicker">01 / About Me</div>
+        <h2>A little about me</h2>
+        <p class="lead">I'm an Information Science and Engineering student interested in technology and the process of turning ideas into working projects. I have been building my programming fundamentals through C and C++ practice, learning Git and GitHub workflows, and solving coding problems. I value steady learning, hands-on practice and improving one step at a time.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-kicker">02 / Projects</div>
+        <h2>Things I've worked on</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-top"><div class="icon">01</div><span class="tag">C programming</span></div>
+            <h3>Hello World</h3>
+            <p>A beginner C program created as part of my development-environment setup, compiled and run to verify the programming workflow.</p>
+            <span class="card-link" aria-label="Hello World repository link not confirmed">Repository URL not confirmed yet</span>
+          </article>
+          <article class="card">
+            <div class="card-top"><div class="icon">02</div><span class="tag">Problem solving</span></div>
+            <h3>LeetCode Solutions</h3>
+            <p>A GitHub practice repository for organising coding solutions, including array and string problems and basic algorithms.</p>
+            <a class="card-link" href="https://github.com/rakshayadav-68/leetcode-solutions" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+          </article>
+          <article class="card">
+            <div class="card-top"><div class="icon">03</div><span class="tag">Collaboration</span></div>
+            <h3>GitHub Collaboration Practice</h3>
+            <p>Practised collaborative development concepts using GitHub, GitLens and Live Share as part of my coursework.</p>
+            <a class="card-link" href="https://github.com/rakshayadav-68" target="_blank" rel="noopener noreferrer">Visit GitHub profile ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-kicker">03 / Technical Skills</div>
+        <h2>Tools &amp; technologies</h2>
+        <p class="lead" style="margin-top:-12px;margin-bottom:22px">Technologies and tools I have worked with during my coursework and practice.</p>
+        <div class="skill-list">
+          <span class="skill">C</span>
+          <span class="skill">C++</span>
+          <span class="skill">SQL / MySQL</span>
+          <span class="skill">Git</span>
+          <span class="skill">GitHub</span>
+          <span class="skill">Visual Studio Code</span>
+          <span class="skill">Markdown</span>
+          <span class="skill">LeetCode</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="container">
+        <div class="section-kicker">04 / Career Goals</div>
+        <h2>What I'm working towards</h2>
+        <p class="goal">My current goal is to strengthen my programming and problem-solving fundamentals, gain more practical experience by building projects, and keep improving my ability to work with development tools and collaborative workflows.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-kicker">05 / Contact</div>
+        <h2>Let's connect</h2>
+        <div class="contact-panel">
+          <div>
+            <h3>Find me on GitHub</h3>
+            <p>Explore my repositories and follow my learning progress.</p>
+          </div>
+          <a class="btn primary" href="https://github.com/rakshayadav-68" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year">2026</span> Sriraksha Yadav · Personal Portfolio</div>
+  </footer>
+</body>
+</html>
